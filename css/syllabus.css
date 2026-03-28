@@ -1,0 +1,278 @@
+/* ============================================
+   SYLLABUS.CSS – Accordion Syllabus Page
+   ============================================ */
+
+.syllabus-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.syllabus-intro {
+  max-width: 680px;
+  margin: 0 auto 56px;
+  text-align: center;
+  color: var(--text-mid);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ─── Accordion Item ─── */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.accordion-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-mid);
+  transition: box-shadow 0.35s ease;
+}
+.accordion-item.open {
+  box-shadow: 0 12px 40px rgba(26,107,60,0.12);
+  border-color: var(--green-light);
+}
+
+/* Header (clickable) */
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  cursor: pointer;
+  background: var(--white);
+  transition: background 0.3s ease;
+  user-select: none;
+  gap: 16px;
+}
+.accordion-item.open .accordion-header {
+  background: linear-gradient(135deg, #f0faf5, #e8f5ee);
+}
+.accordion-header:hover {
+  background: #f5fdf8;
+}
+
+.acc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.acc-icon-box {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.acc-icon-1 { background: linear-gradient(135deg, #e8f5ee, #c8e6d6); }
+.acc-icon-2 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+.acc-icon-3 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+.acc-icon-4 { background: linear-gradient(135deg, #fce4ec, #f8bbd9); }
+
+.accordion-item.open .acc-icon-box {
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  transform: scale(1.05);
+}
+
+.acc-header-info h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+}
+.acc-header-info .acc-badge {
+  display: inline-block;
+  background: var(--green-main);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.acc-badge-gold {
+  background: linear-gradient(135deg, var(--gold), #8b6914) !important;
+  color: var(--green-dark) !important;
+}
+
+.acc-toggle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gray-light);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.acc-toggle i {
+  color: var(--green-main);
+  transition: transform 0.35s ease;
+}
+.accordion-item.open .acc-toggle {
+  background: var(--green-main);
+}
+.accordion-item.open .acc-toggle i {
+  color: white;
+  transform: rotate(180deg);
+}
+
+/* Body (expandable) */
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.accordion-item.open .accordion-body {
+  max-height: 2000px;
+}
+.accordion-body-inner {
+  padding: 8px 28px 32px;
+  border-top: 1px solid var(--gray-mid);
+}
+
+/* Syllabus items list */
+.syllabus-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.syllabus-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #f9fbf9;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--green-light);
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  transition: var(--transition);
+}
+.syllabus-list li:hover {
+  background: #f0faf5;
+  border-left-color: var(--green-main);
+  transform: translateX(4px);
+}
+.syllabus-list li .si-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--green-main);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Section divider inside accordion */
+.syllabus-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin: 20px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--gray-mid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.syllabus-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px; height: 18px;
+  background: var(--green-main);
+  border-radius: 2px;
+}
+
+/* ─── Kitab Special Box ─── */
+.kitab-special-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(201,168,76,0.2);
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #fffdf0, #fef9e7);
+}
+
+.kitab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fef9e7, #fdf5d0);
+  gap: 16px;
+}
+.kitab-header:hover { background: linear-gradient(135deg, #fdf5d0, #fce8a0); }
+
+.acc-badge-advanced {
+  display: inline-block;
+  background: linear-gradient(135deg, #cc4400, #8b2a00);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-left: 8px;
+  letter-spacing: 0.5px;
+}
+
+.kitab-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #7a5a00;
+  margin-bottom: 4px;
+}
+.kitab-header .kitab-sub {
+  font-size: 0.82rem;
+  color: #a07820;
+}
+
+.kitab-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.kitab-card.open .kitab-body { max-height: 400px; }
+.kitab-body-inner {
+  padding: 24px 28px;
+  border-top: 1px solid rgba(201,168,76,0.3);
+}
+.kitab-coming-soon {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-mid);
+}
+.kitab-coming-soon .icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.kitab-coming-soon h4 {
+  font-size: 1.1rem;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+.kitab-coming-soon p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.kitab-card .acc-toggle {
+  background: rgba(201,168,76,0.2);
+}
+.kitab-card .acc-toggle i { color: var(--gold); }
+.kitab-card.open .acc-toggle { background: var(--gold); }
+.kitab-card.open .acc-toggle i { color: white; transform: rotate(180deg); }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .accordion-header { padding: 18px 20px; }
+  .accordion-body-inner { padding: 8px 20px 24px; }
+  .acc-icon-box { width: 44px; height: 44px; font-size: 1.3rem; }
+  .acc-header-info h3 { font-size: 1rem; }
+}

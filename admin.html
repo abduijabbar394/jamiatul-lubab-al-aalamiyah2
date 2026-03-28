@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – Jamiatul Lubab Al-Aalamiyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/notice.css" />
+</head>
+<body style="background: #f0f2f5;">
+
+<!-- Login Section -->
+<div id="loginBox" class="admin-login-box" data-aos="fade-up">
+  <h3>Admin Login</h3>
+  <p>জামিয়াতুল লুবাব এডমিন প্যানেল</p>
+  <div class="admin-form-group">
+    <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন..." class="form-control" style="text-align: center;">
+  </div>
+  <button onclick="checkAdmin()" class="btn-add-notice">লগইন করুন</button>
+  <p id="loginError" style="color:#e53e3e; margin-top:10px; font-size:0.8rem; display:none;">ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।</p>
+</div>
+
+<!-- Main Admin Section -->
+<div id="adminContent" class="admin-content">
+  <div class="admin-header container">
+    <div style="display:flex; align-items:center; gap:15px;">
+      <div class="site-logo-container" style="width:50px;height:50px;border-width:2px;margin:0;">
+        <img src="logo.jpg" alt="Logo" class="site-logo-img">
+      </div>
+      <div>
+        <h2 style="color:var(--green-dark);">এডমিন ড্যাশবোর্ড</h2>
+        <p style="font-size:0.8rem; color:var(--text-light);">নোটিশ ম্যানেজমেন্ট সিস্টেম</p>
+      </div>
+    </div>
+    <button onclick="logout()" class="btn-logout">লগআউট</button>
+  </div>
+
+  <div class="container" style="display: grid; grid-template-columns: 350px 1fr; gap: 30px; align-items: start;">
+    
+    <!-- Left: Add Notice Form -->
+    <div class="contact-form-card">
+      <h3>নতুন নোটিশ যোগ করুন</h3>
+      <form id="addNoticeForm">
+        <div class="admin-form-group">
+          <label>নোটিশ শিরোনাম</label>
+          <input type="text" id="ntitle" placeholder="শিরোনাম লিখুন" required>
+        </div>
+        <div class="admin-form-group">
+          <label>তারিখ</label>
+          <input type="date" id="ndate" required>
+        </div>
+        <div class="admin-form-group">
+          <label>বিস্তারিত বিবরণ</label>
+          <textarea id="ndesc" rows="4" placeholder="সংক্ষিপ্ত বিবরণ" required></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label>PDF লিংক (গুগল ড্রাইভ/অন্যান্য)</label>
+          <input type="url" id="npdf" placeholder="https://..." value="#">
+        </div>
+        <button type="submit" class="btn-add-notice">নোটিশ পাবলিশ করুন</button>
+      </form>
+    </div>
+
+    <!-- Right: Existing Notices -->
+    <div>
+      <h3 style="margin-bottom: 20px; color:var(--green-dark);">বর্তমান নোটিশসমূহ</h3>
+      <div id="adminNoticeList" class="admin-notice-list-container">
+        <!-- JS RENDER -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/notice.js"></script>
+<script>
+  // Simple session check
+  const AUTH_KEY = 'jamiatul_admin_auth';
+  const DEFAULT_PASS = 'admin123'; // Default password
+
+  function checkAdmin() {
+    const input = document.getElementById('adminPass').value;
+    if (input === DEFAULT_PASS) {
+      sessionStorage.setItem(AUTH_KEY, 'true');
+      showDashboard();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    renderAdminNotices();
+  }
+
+  function logout() {
+    sessionStorage.removeItem(AUTH_KEY);
+    location.reload();
+  }
+
+  window.onload = () => {
+    if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+      showDashboard();
+    }
+  };
+
+  // Add Notice Logic
+  document.getElementById('addNoticeForm').onsubmit = function(e) {
+    e.preventDefault();
+    const notice = {
+      title: document.getElementById('ntitle').value,
+      date: document.getElementById('ndate').value,
+      desc: document.getElementById('ndesc').value,
+      pdf_link: document.getElementById('npdf').value
+    };
+    saveNotice(notice);
+    this.reset();
+    renderAdminNotices();
+    alert("নোটিশটি সফলভাবে যোগ করা হয়েছে।");
+  };
+
+  function renderAdminNotices() {
+    const list = getNotices();
+    const container = document.getElementById('adminNoticeList');
+    if (!container) return;
+    
+    container.innerHTML = list.map(item => `
+      <div class="admin-notice-item">
+        <div>
+          <h4>${item.title}</h4>
+          <span style="font-size:0.75rem; color:#888;">${item.date}</span>
+        </div>
+        <button onclick="removeNoticeItem(${item.id})" class="btn-del">Delete</button>
+      </div>
+    `).join('');
+  }
+
+  window.removeNoticeItem = (id) => {
+    if (confirm("আপনি কি এই নোটিশটি মুছতে চান?")) {
+      deleteNotice(id);
+      renderAdminNotices();
+    }
+  };
+</script>
+</body>
+</html>

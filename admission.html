@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ভর্তি তথ্য – Jamiatul Lubab Al-Aalamiyah</title>
+  <meta name="description" content="জামিয়াতুল লুবাব আল-আলামিয়াহ মাদরাসায় ভর্তি সংক্রান্ত সকল তথ্য ও অনলাইন ভর্তি ফর্ম।"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar solid" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="site-logo-container">
+      <img src="logo.jpg" alt="Logo" class="site-logo-img">
+    </div>
+    <div class="nav-brand-text">
+      <span class="main-name">JAMIATUL LUBAB AL-AALAMIYAH</span>
+      <span class="sub-name">জামিয়াতুল লুবাব আল-আলামিয়াহ</span>
+    </div>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-menu" id="navMenu">
+  <div class="nav-menu-logo">JAMIATUL LUBAB AL-AALAMIYAH</div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">🏠</span> হোম</a></li>
+    <li><a href="about.html"><span class="nav-icon">📖</span> একাডেমী পরিচিতি</a></li>
+    <li><a href="features.html"><span class="nav-icon">⭐</span> বৈশিষ্ট্য</a></li>
+    <li><a href="syllabus.html"><span class="nav-icon">📚</span> সিলেবাস</a></li>
+    <li><a href="departments.html"><span class="nav-icon">🏫</span> বিভাগসমূহ</a></li>
+    <li><a href="contact.html"><span class="nav-icon">📞</span> যোগাযোগ</a></li>
+    <li><a href="admission.html"><span class="nav-icon">📝</span> ভর্তি তথ্য</a></li>
+    <li><a href="notice.html"><span class="nav-icon">📢</span> নোটিশ বোর্ড</a></li>
+  </ul>
+  <div class="nav-menu-footer">© 2025 Jamiatul Lubab Al-Aalamiyah</div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content container">
+    <div class="gold-line"></div>
+    <h1>ভর্তি তথ্য</h1>
+    <p class="breadcrumb"><a href="index.html">হোম</a> / ভর্তি</p>
+  </div>
+</header>
+
+<section class="admission-section">
+  <div class="container">
+    <div class="admission-layout">
+
+      <!-- Left side: Instruction -->
+      <div class="admission-info-card" data-aos="fade-right">
+        <h3>ভর্তি সংক্রান্ত নির্দেশনা</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> নির্ভুলভাবে ফর্মটি পূরণ করুন এবং সাবমিট বাটনে ক্লিক করুন।</li>
+          <li><i class="fas fa-check-circle"></i> প্রতিটি ফর্ম দুইটি ভিন্ন ইমেইলে এডমিনদের কাছে প্রেরিত হবে।</li>
+          <li><i class="fas fa-check-circle"></i> আপনার পূর্বের শিক্ষাগত যোগ্যতার সনদ/ফিটনেস রিপোর্ট (যদি থাকে) আপলোড করুন।</li>
+          <li><i class="fas fa-check-circle"></i> যে কোনো প্রয়োজনে সরাসরি কল করুন: +8801858095087</li>
+          <li><i class="fas fa-check-circle"></i> ভর্তির পর অভিভাবকদের সাথে প্রয়োজনীয় পরামর্শ সভা (Parents Meeting) করা হবে।</li>
+        </ul>
+        <div style="margin-top: 30px; text-align: center;">
+          <a href="contact.html" class="btn btn-gold" style="font-size: 0.9rem;">যোগাযোগ করুন</a>
+        </div>
+      </div>
+
+      <!-- Right side: Admission Form -->
+      <div class="admission-form-card" data-aos="fade-left">
+        <h3>অনলাইন ভর্তি ফর্ম</h3>
+        <p class="form-subtitle">পুরো ফর্মটি বাংলা অথবা ইংরেজিতে পূরণ করুন।</p>
+        
+        <form id="admissionForm">
+          <div class="form-group">
+            <label for="student_name">শিক্ষার্থীর নাম <span>*</span></label>
+            <input type="text" name="student_name" id="student_name" class="form-control" placeholder="নাম লিখুন" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="father_name">পিতার নাম <span>*</span></label>
+              <input type="text" name="father_name" id="father_name" class="form-control" placeholder="পিতার নাম" required>
+            </div>
+            <div class="form-group">
+              <label for="mother_name">মাতার নাম <span>*</span></label>
+              <input type="text" name="mother_name" id="mother_name" class="form-control" placeholder="মাতার নাম" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="applicant_phone">ফোন নম্বর <span>*</span></label>
+              <input type="tel" name="applicant_phone" id="applicant_phone" class="form-control" placeholder="০১৮XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="department">পছন্দসই বিভাগ <span>*</span></label>
+              <select name="department" id="department" class="form-control" required>
+                <option value="">নির্বাচন করুন</option>
+                <option value="Nurani">নূরানী বিভাগ (আম্মা পারা সহ)</option>
+                <option value="Nazera">নাজেরা বিভাগ</option>
+                <option value="Hifz">হিফজুল কুরআন বিভাগ</option>
+                <option value="Kitab">কিতাব বিভাগ</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">ঠিকানা <span>*</span></label>
+            <textarea name="address" id="address" class="form-control" placeholder="গ্রাম, থানা, জেলা" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="document_link">সনদপত্রের ড্রাইভ লিংক বা অতিরিক্ত তথ্য (যদি থাকে)</label>
+            <input type="url" name="document_link" id="document_link" class="form-control" placeholder="https://drive.google.com/...">
+            <p class="file-hint">Note: ছবি বা সার্টিফিকেট গুগল ড্রাইভ/অন্যান্য স্টোরেজে আপলোড করে লিংক এখানে দিন।</p>
+          </div>
+          
+          <button type="submit" class="form-submit" id="btnSubmit">আবেদনপত্র সাবমিট করুন</button>
+          <div class="form-success" id="formSuccess">আপনার আবেদনটি সফলভাবে পাঠানো হয়েছে! এডমিন শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="site-logo-container" style="width:70px;height:70px;margin-bottom:15px;border-width:3px;">
+          <img src="logo.jpg" alt="Logo" class="site-logo-img">
+        </div>
+        <div class="footer-logo cinzel">JAMIATUL LUBAB AL-AALAMIYAH</div>
+        <p>ইলমে দ্বীন, বিশুদ্ধ আকীদা ও সহীহ মানহাজের আলোকে প্রণীত দাওয়াহ এবং তারবিয়াহ ভিত্তিক এক সমন্বিত শিক্ষাব্যবস্থা।</p>
+      </div>
+      <div class="footer-links">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="index.html">হোম</a></li>
+          <li><a href="about.html">পরিচিতি</a></li>
+          <li><a href="syllabus.html">সিলেবাস</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+          <li><a href="notice.html">নোটিশ বোর্ড</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>যোগাযোগ</h4>
+        <p><i class="fas fa-phone"></i> +880 1858-095087</p>
+        <p><i class="fas fa-envelope"></i> jamiatulubabalalamiya@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Jamiatul Lubab Al-Aalamiyah</span>. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/admission.js"></script>
+</body>
+</html>

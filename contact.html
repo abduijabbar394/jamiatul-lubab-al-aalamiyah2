@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>যোগাযোগ – Jamiatul Lubab Al-Aalamiyah</title>
+  <meta name="description" content="জামিয়াতুল লুবাব আল-আলামিয়াহর সাথে যোগাযোগ করুন। ফোন: +8801858095087, ঠিকানা: ভিটিপাড়া, লক্ষিবরদী, সোনারগাঁও, নারায়ণগঞ্জ।"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar solid" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="site-logo-container">
+      <img src="logo.jpg" alt="Logo" class="site-logo-img">
+    </div>
+    <div class="nav-brand-text">
+      <span class="main-name">JAMIATUL LUBAB AL-AALAMIYAH</span>
+      <span class="sub-name">জামিয়াতুল লুবাব আল-আলামিয়াহ</span>
+    </div>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-menu" id="navMenu">
+  <div class="nav-menu-logo">JAMIATUL LUBAB AL-AALAMIYAH</div>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-icon">🏠</span> হোম</a></li>
+    <li><a href="about.html"><span class="nav-icon">📖</span> একাডেমী পরিচিতি</a></li>
+    <li><a href="features.html"><span class="nav-icon">⭐</span> বৈশিষ্ট্য</a></li>
+    <li><a href="syllabus.html"><span class="nav-icon">📚</span> সিলেবাস</a></li>
+    <li><a href="departments.html"><span class="nav-icon">🏫</span> বিভাগসমূহ</a></li>
+    <li><a href="contact.html"><span class="nav-icon">📞</span> যোগাযোগ</a></li>
+    <li><a href="admission.html"><span class="nav-icon">📝</span> ভর্তি তথ্য</a></li>
+    <li><a href="notice.html"><span class="nav-icon">📢</span> নোটিশ বোর্ড</a></li>
+  </ul>
+  <div class="nav-menu-footer">© 2025 Jamiatul Lubab Al-Aalamiyah</div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content container">
+    <div class="gold-line"></div>
+    <h1>যোগাযোগ</h1>
+    <p class="breadcrumb"><a href="index.html">হোম</a> / যোগাযোগ</p>
+  </div>
+</header>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+      
+      <!-- Left side: Info + Form -->
+      <div class="contact-left" data-aos="fade-right">
+        <div class="contact-info-card">
+          <h3>যোগাযোগের তথ্য</h3>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div class="info-text">
+              <strong>ফোন নম্বর</strong>
+              <p>+8801858095087</p>
+              <p>+8801581401284</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="info-text">
+              <strong>ইমেইল</strong>
+              <p><a href="mailto:jamiatulubabalalamiya@gmail.com">jamiatulubabalalamiya@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text">
+              <strong>ঠিকানা</strong>
+              <p>ভিটিপাড়া, লক্ষিবরদী, সোনারগাঁও, নারায়ণগঞ্জ, ঢাকা।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card" style="margin-top: 30px;">
+          <h3>আমাদের মেসেজ দিন</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">আপনার নাম <span>*</span></label>
+              <input type="text" id="name" class="form-control" placeholder="নাম লিখুন" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">ফোন নম্বর <span>*</span></label>
+              <input type="tel" id="phone" class="form-control" placeholder="০১৮XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="message">মেসেজ <span>*</span></label>
+              <textarea id="message" class="form-control" placeholder="আপনার কথা লিখুন..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">মেসেজ পাঠান</button>
+            <div class="form-success" id="formSuccess">আপনার মেসেজটি সফলভাবে পাঠানো হয়েছে!</div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right side: Map -->
+      <div class="contact-right" data-aos="fade-left">
+        <div class="map-container">
+          <!-- Google Maps Embed for Lakshibardi, Sonargaon, Narayanganj -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14619.53763784534!2d90.5843477!3d23.6393165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b172a6b22baf%3A0x6bba847c1f8a7e0e!2sLakshibardi!5e0!3m2!1sen!2sbd!4v1711580000000!5m2!1sen!2sbd" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="site-logo-container" style="width:70px;height:70px;margin-bottom:15px;border-width:3px;">
+          <img src="logo.jpg" alt="Logo" class="site-logo-img">
+        </div>
+        <div class="footer-logo cinzel">JAMIATUL LUBAB AL-AALAMIYAH</div>
+        <p>ইলমে দ্বীন, বিশুদ্ধ আকীদা ও সহীহ মানহাজের আলোকে প্রণীত দাওয়াহ এবং তারবিয়াহ ভিত্তিক এক সমন্বিত শিক্ষাব্যবস্থা।</p>
+      </div>
+      <div class="footer-links">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="index.html">হোম</a></li>
+          <li><a href="about.html">পরিচিতি</a></li>
+          <li><a href="syllabus.html">সিলেবাস</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+          <li><a href="notice.html">নোটিশ বোর্ড</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>যোগাযোগ</h4>
+        <p><i class="fas fa-phone"></i> +880 1858-095087</p>
+        <p><i class="fas fa-envelope"></i> jamiatulubabalalamiya@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> সোনারগাঁও, নারায়ণগঞ্জ।</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Jamiatul Lubab Al-Aalamiyah</span>. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801858095087" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

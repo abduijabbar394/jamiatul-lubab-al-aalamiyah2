@@ -1,0 +1,182 @@
+/* ============================================
+   FEATURES.CSS – Features & Goals Page
+   ============================================ */
+
+/* ─── Features Hero Banner ─── */
+.features-intro {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #f0faf5 0%, #e8f5ee 100%);
+  border-bottom: 1px solid var(--gray-mid);
+  text-align: center;
+}
+.features-intro p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-mid);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ─── Features Grid Section ─── */
+.features-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ─── Feature Card (3-layer: image + icon + text) ─── */
+.feature-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid var(--gray-mid);
+  display: flex;
+  flex-direction: column;
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(26,107,60,0.15);
+  border-color: var(--green-light);
+}
+.feature-card:hover .feat-img-strip svg .strip-bg {
+  transform: scale(1.06);
+}
+
+/* Top Image Strip */
+.feat-img-strip {
+  height: 90px;
+  overflow: hidden;
+  position: relative;
+}
+.feat-img-strip svg {
+  width: 100%;
+  height: 100%;
+}
+.feat-overlay-strip {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  transition: var(--transition);
+}
+.feature-card:hover .feat-overlay-strip { background: rgba(0,0,0,0.15); }
+
+/* Icon row */
+.feat-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px 12px;
+}
+.feat-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #e8f5ee, #c8e6d6);
+  transition: var(--transition);
+}
+.feature-card:hover .feat-icon {
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  transform: scale(1.1);
+}
+
+/* Text */
+.feat-body {
+  padding: 0 22px 22px;
+  flex: 1;
+}
+.feat-body p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* gold top accent on hover */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-main), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.feature-card {
+  position: relative;
+}
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ─── Goals Section ─── */
+.goals-section {
+  padding: 80px 0;
+  background: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+.goals-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='none' stroke='%231a6b3c' stroke-width='0.4' stroke-opacity='0.08' d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.goal-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  gap: 16px;
+  border-left: 4px solid transparent;
+}
+.goal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--green-main);
+}
+.goal-number {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--green-main);
+  opacity: 0.25;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 36px;
+}
+.goal-card:hover .goal-number { opacity: 0.6; }
+.goal-body p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .goals-grid    { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .goals-grid    { grid-template-columns: 1fr; }
+}

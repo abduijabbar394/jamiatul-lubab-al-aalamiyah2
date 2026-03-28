@@ -1,0 +1,174 @@
+/* ============================================
+   DEPARTMENTS.CSS
+   ============================================ */
+.depts-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.dept-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+  border: 2px solid transparent;
+}
+.dept-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 60px rgba(26,107,60,0.2);
+  border-color: var(--green-light);
+}
+
+/* Card BG */
+.dept-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform 0.6s ease;
+}
+.dept-card:hover .dept-card-bg { transform: scale(1.08); }
+
+.dept-bg-1 {
+  background: linear-gradient(160deg, #0d3b22 0%, #1a6b3c 50%, #0a2e18 100%);
+}
+.dept-bg-1::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath fill='none' stroke='%23c9a84c' stroke-width='0.6' stroke-opacity='0.15' d='M40 0 L80 20 L80 60 L40 80 L0 60 L0 20 Z M40 0 L40 80 M0 20 L80 60 M80 20 L0 60'/%3E%3C/svg%3E");
+}
+.dept-bg-2 {
+  background: linear-gradient(160deg, #04291a 0%, #0d5e35 50%, #04291a 100%);
+}
+.dept-bg-2::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23c9a84c' stroke-width='0.5' stroke-opacity='0.15'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%23c9a84c' stroke-width='0.5' stroke-opacity='0.1'/%3E%3C/svg%3E");
+}
+.dept-bg-3 {
+  background: linear-gradient(160deg, #2d1500 0%, #5c3010 50%, #2d1500 100%);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.dept-bg-3::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpolygon points='40,5 50,30 77,30 55,48 63,74 40,57 17,74 25,48 3,30 30,30' fill='none' stroke='%23c9a84c' stroke-width='0.6' stroke-opacity='0.2'/%3E%3C/svg%3E");
+}
+.dept-bg-4 {
+  background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 50%, #1a1a2e 100%);
+}
+.dept-bg-4::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='87' viewBox='0 0 50 87'%3E%3Cpath d='M0 0 L50 0 L50 87 Z' fill='%23c9a84c' fill-opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.dept-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 60%);
+  z-index: 1;
+  transition: var(--transition);
+}
+.dept-card:hover .dept-card-overlay {
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 50%);
+}
+
+/* Glow border for hifz card */
+.dept-card.highlight-card {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.2), var(--shadow-md);
+}
+.dept-card.highlight-card:hover {
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.4), 0 24px 60px rgba(201,168,76,0.15);
+}
+
+.dept-card-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 24px;
+  z-index: 2;
+  color: white;
+  transition: var(--transition);
+}
+.dept-card:hover .dept-card-body {
+  padding-bottom: 36px;
+}
+
+.dept-card-emoji {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+.dept-card-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.dept-card-subtitle {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.dept-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  color: white;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.dept-card:hover .dept-card-btn {
+  background: var(--green-main);
+  border-color: var(--green-main);
+}
+.dept-card.highlight-card .dept-card-btn {
+  background: rgba(201,168,76,0.3);
+  border-color: var(--gold-light);
+}
+.dept-card.highlight-card:hover .dept-card-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--green-dark);
+}
+
+/* Top badge for hifz */
+.dept-card-top-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  z-index: 3;
+  background: linear-gradient(135deg, var(--gold), #8b6914);
+  color: var(--green-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1100px) { .departments-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .departments-grid { grid-template-columns: 1fr; } .dept-card { height: 300px; } }

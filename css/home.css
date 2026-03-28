@@ -1,0 +1,439 @@
+/* ============================================
+   HOME.CSS – Hero + Home-specific Styles
+   ============================================ */
+
+/* ─── Hero Section ─── */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* Slides */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Slide Backgrounds ── */
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Slide 1 – Mosque Silhouette */
+.slide-1-bg {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(3,20,10,0.7) 100%),
+    radial-gradient(ellipse at 50% 100%, #0d5e30 0%, transparent 65%);
+  background-color: #04120a;
+}
+.slide-1-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 55vh;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400'%3E%3Cpath fill='%230d3b22' fill-opacity='0.9' d='M0 400 L0 280 L60 280 L60 200 L80 200 L80 140 L90 120 L100 140 L100 200 L120 200 L120 280 L160 280 L160 200 L180 200 L180 100 L190 70 L200 50 L210 70 L220 100 L220 200 L240 200 L240 280 L300 280 L300 200 L320 200 L320 150 L330 120 L340 100 L350 80 L360 100 L370 120 L380 150 L380 200 L400 200 L400 280 L450 280 L450 200 L470 200 L470 130 L480 100 L490 70 L500 40 L510 20 L520 40 L530 70 L540 100 L550 130 L550 200 L570 200 L570 280 L640 280 L640 200 L660 200 L660 150 L670 120 L680 100 L690 80 L700 100 L710 120 L720 150 L720 200 L740 200 L740 280 L800 280 L800 200 L820 200 L820 130 L830 100 L840 70 L850 40 L860 20 L870 40 L880 70 L890 100 L900 130 L900 200 L920 200 L920 280 L1000 280 L1000 200 L1020 200 L1020 100 L1030 70 L1040 50 L1050 70 L1060 100 L1060 200 L1080 200 L1080 280 L1140 280 L1140 200 L1160 200 L1160 150 L1170 120 L1180 100 L1190 80 L1200 60 L1210 80 L1220 100 L1230 120 L1240 150 L1240 200 L1260 200 L1260 280 L1310 280 L1310 200 L1330 200 L1330 140 L1340 120 L1350 140 L1350 200 L1370 200 L1370 280 L1440 280 L1440 400 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: bottom;
+}
+
+/* Slide 2 – Islamic Pattern */
+.slide-2-bg {
+  background-color: #081f12;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%232dab62' stroke-width='0.8' stroke-opacity='0.2' d='M50 0 L100 25 L100 75 L50 100 L0 75 L0 25 Z M50 0 L50 100 M0 25 L100 75 M100 25 L0 75 M25 12 L75 12 L100 50 L75 88 L25 88 L0 50 Z M50 20 L80 35 L80 65 L50 80 L20 65 L20 35 Z'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(5,18,10,0.75) 100%);
+}
+
+/* Slide 3 – Dark Minimal Crescent */
+.slide-3-bg {
+  background: radial-gradient(ellipse at 60% 30%, #0a3d20 0%, #020d06 60%),
+    linear-gradient(180deg, #030c05 0%, #010705 100%);
+}
+.slide-3-bg::before {
+  content: '';
+  position: absolute;
+  top: 8%; right: 12%;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px rgba(201,168,76,0.06), 0 0 60px rgba(201,168,76,0.15);
+  border: 3px solid rgba(201,168,76,0.3);
+}
+.slide-3-bg::after {
+  content: '';
+  position: absolute;
+  top: 8%; right: 8%;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #020d06 60%, transparent 100%);
+  border: none;
+}
+
+/* Stars in slide 3 */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 200px 200px, 350px 350px, 150px 150px, 280px 280px;
+  background-position: 30px 60px, 130px 30px, 80px 140px, 200px 90px;
+  opacity: 0.35;
+}
+
+/* ── Glass Content Box ── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 900px;
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px;
+  padding: 48px 56px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: slideUp 1s ease forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide 1 content */
+.hero-slide-1 .academy-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4.5vw, 3.8rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.hero-slide-1 .gold-accent {
+  display: block;
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 20px;
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer {
+  0%,100% { opacity: 0.6; width: 60px; }
+  50%      { opacity: 1;   width: 100px; }
+}
+.hero-slide-1 .tagline {
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  color: rgba(255,255,255,0.88);
+  line-height: 1.8;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+
+/* Slide 2 content */
+.hero-slide-2 .mission-text {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: rgba(255,255,255,0.92);
+  line-height: 1.9;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.7);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-8px); }
+}
+.hero-slide-2 .green-line {
+  width: 60px; height: 3px;
+  background: var(--green-light);
+  margin: 0 auto 24px;
+  border-radius: 2px;
+}
+
+/* Slide 3 content – Logo slide */
+.hero-slide-3 .logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.hero-slide-3 .logo-icon-large {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, #8b6914 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  box-shadow:
+    0 0 0 20px rgba(201,168,76,0.08),
+    0 0 60px rgba(201,168,76,0.3),
+    0 0 120px rgba(201,168,76,0.15);
+  animation: logoFloat 3.5s ease-in-out infinite, logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-14px); }
+}
+@keyframes logoGlow {
+  0%,100% { box-shadow: 0 0 0 20px rgba(201,168,76,0.08), 0 0 60px rgba(201,168,76,0.3); }
+  50%     { box-shadow: 0 0 0 30px rgba(201,168,76,0.12), 0 0 100px rgba(201,168,76,0.5); }
+}
+.hero-slide-3 .logo-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--white);
+  letter-spacing: 3px;
+  text-align: center;
+}
+.hero-slide-3 .logo-arabic {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--gold-light);
+  text-align: center;
+}
+
+/* ── Slider Indicators ── */
+.hero-indicators {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+.hero-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+.hero-dot.active {
+  width: 28px;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+/* ── Scroll Down Indicator ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  animation: bounce 2s infinite;
+}
+.scroll-hint i { font-size: 1.1rem; }
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ──────────────────────────────────────────
+   HOME – Residential Cards Section
+   ──────────────────────────────────────────*/
+.residential-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+.residential-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.res-card {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+.res-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;
+}
+.res-card:hover .res-card-bg {
+  transform: scale(1.08);
+}
+.res-card-bg-1 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%),
+    linear-gradient(135deg, #0d3b22, #0a5a30, #1a6b3c);
+}
+.res-card-bg-1::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 380'%3E%3Crect fill='%23051a0e' width='400' height='380'/%3E%3Crect fill='%230d3b22' x='60' y='180' width='280' height='200'/%3E%3Crect fill='%231a6b3c' x='100' y='140' width='200' height='40'/%3E%3Cpath fill='%230d3b22' d='M170 80 Q200 40 230 80 L240 140 L160 140 Z'/%3E%3Crect fill='%230a2e18' x='140' y='240' width='50' height='140'/%3E%3Crect fill='%230a2e18' x='210' y='240' width='50' height='140'/%3E%3Ccircle fill='%23c9a84c' cx='200' cy='60' r='15'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0.85;
+}
+.res-card-bg-2 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%),
+    linear-gradient(135deg, #04291a, #083d24, #0d5e35);
+}
+.res-card-bg-2::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 380'%3E%3Crect fill='%23020f07' width='400' height='380'/%3E%3Crect fill='%230d3b22' x='0' y='200' width='400' height='180'/%3E%3Crect fill='%231a1a1a' x='20' y='160' width='360' height='40'/%3E%3Crect fill='%23c9a84c' x='30' y='210' width='80' height='100'/%3E%3Crect fill='%23c9a84c' x='160' y='210' width='80' height='100'/%3E%3Crect fill='%23c9a84c' x='290' y='210' width='80' height='100'/%3E%3Ccircle fill='%23c9a84c' cx='60' cy='140' r='20' opacity='0.7'/%3E%3Ccircle fill='%23c9a84c' cx='200' cy='130' r='25' opacity='0.7'/%3E%3Ccircle fill='%23c9a84c' cx='340' cy='140' r='20' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0.85;
+}
+.res-card-bg-3 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%),
+    linear-gradient(135deg, #1a3a0a, #2d5a14, #3d7a1e);
+}
+.res-card-bg-3::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 380'%3E%3Crect fill='%230a1f04' width='400' height='380'/%3E%3Ccircle fill='%231a6b3c' cx='200' cy='180' r='140' opacity='0.3'/%3E%3Crect fill='%230d3b22' x='80' y='220' width='240' height='160'/%3E%3Cpath fill='%231a6b3c' d='M120 180 Q200 100 280 180 L280 220 L120 220 Z'/%3E%3Crect fill='%23c9a84c' x='170' y='240' width='60' height='140'/%3E%3Ccircle fill='%23ffd700' cx='200' cy='95' r='12'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0.85;
+}
+.res-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%);
+  z-index: 1;
+}
+.res-card-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 24px;
+  z-index: 2;
+  color: white;
+}
+.res-card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  display: block;
+}
+.res-card-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+}
+.res-card-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.85);
+  color: var(--green-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ──────────────────────────────────────────
+   HOME – Departments Preview
+   ──────────────────────────────────────────*/
+.home-depts {
+  padding: 80px 0;
+  background: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+.home-depts::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='none' stroke='%231a6b3c' stroke-width='0.4' stroke-opacity='0.1' d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.depts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.dept-preview-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  border: 2px solid transparent;
+}
+.dept-preview-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-main);
+}
+.dept-icon {
+  width: 72px; height: 72px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 18px;
+  transition: var(--transition);
+}
+.dept-preview-card:hover .dept-icon {
+  transform: scale(1.1);
+}
+.di-1 { background: linear-gradient(135deg, #e8f5ee, #c8e6d6); }
+.di-2 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+.di-3 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+.di-4 { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+.dept-preview-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+.dept-preview-card p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.home-depts-footer {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ──────────────────────────────────────────
+   HOME – Responsive
+   ──────────────────────────────────────────*/
+@media (max-width: 992px) {
+  .depts-grid { grid-template-columns: repeat(2, 1fr); }
+  .residential-grid { grid-template-columns: 1fr; gap: 20px; }
+  .res-card { height: 280px; }
+}
+@media (max-width: 600px) {
+  .depts-grid { grid-template-columns: 1fr 1fr; }
+  .glass-box { padding: 32px 24px; }
+}
+@media (max-width: 400px) {
+  .depts-grid { grid-template-columns: 1fr; }
+}

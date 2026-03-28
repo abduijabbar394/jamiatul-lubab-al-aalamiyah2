@@ -1,0 +1,211 @@
+/* ============================================
+   ABOUT.CSS – About Page Styles
+   ============================================ */
+
+.about-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+/* ─── Two Column Layout ─── */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ─── Text Side ─── */
+.about-text .section-label {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.about-text h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+.about-text .title-line {
+  width: 64px; height: 4px;
+  background: linear-gradient(90deg, var(--green-main), var(--gold));
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+.about-paragraphs p {
+  font-size: 1.02rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+  text-align: justify;
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 18px;
+}
+.about-paragraphs p::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px;
+  width: 4px; height: calc(100% - 20px);
+  background: linear-gradient(180deg, var(--green-light), transparent);
+  border-radius: 2px;
+}
+.about-paragraphs p:last-child { margin-bottom: 0; }
+
+/* ─── Image Side ─── */
+.about-image-container {
+  position: sticky;
+  top: 100px;
+}
+
+.about-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* SVG/CSS Islamic Library Image */
+.about-library-art {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(180deg, #1a0a00 0%, #2d1500 30%, #1a0a00 100%);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Floor */
+.about-library-art::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 35%;
+  background: linear-gradient(180deg, #2d1a00 0%, #1a0d00 100%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 40px,
+    rgba(255,255,255,0.03) 40px,
+    rgba(255,255,255,0.03) 42px
+  );
+}
+
+.library-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+/* Overlay on image */
+.about-image-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+  color: white;
+}
+.about-image-overlay .quote {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.7;
+}
+.about-image-overlay .quote-src {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 8px;
+}
+
+/* Decorative frame */
+.about-image-frame {
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Stats row below image */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.stat-box {
+  background: var(--white);
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+.stat-box:hover {
+  border-color: var(--green-main);
+  box-shadow: var(--shadow-sm);
+}
+.stat-box .stat-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--green-main);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-box .stat-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+/* ─── Vision highlight box ─── */
+.vision-box {
+  margin-top: 40px;
+  background: linear-gradient(135deg, #f0faf5 0%, #e8f5ee 100%);
+  border-left: 4px solid var(--green-main);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 24px 28px;
+}
+.vision-box p {
+  font-size: 1rem;
+  color: var(--green-dark);
+  font-weight: 600;
+  line-height: 1.7;
+  margin: 0;
+}
+.vision-box p::before { display: none; }
+
+/* ─── Pattern separator ─── */
+.pattern-separator {
+  height: 60px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='none' stroke='%231a6b3c' stroke-width='0.5' stroke-opacity='0.15' d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z M30 0 L30 60 M0 15 L60 45 M60 15 L0 45'/%3E%3C/svg%3E");
+  background-color: var(--gray-light);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 992px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-image-container {
+    position: static;
+    order: -1;
+  }
+  .about-library-art { aspect-ratio: 16/9; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 500px) {
+  .about-stats { grid-template-columns: 1fr 1fr; }
+}
